@@ -1,0 +1,266 @@
+[
+    {
+        "token": "DBIT0001",
+        "customer": "sukanya b",
+        "email": "sukanyab@gmail.com",
+        "items": [
+            {
+                "id": 8,
+                "name": "Samosa",
+                "price": 20,
+                "category": "Snacks",
+                "emoji": "\ud83e\udd5f",
+                "quantity": 1
+            },
+            {
+                "id": 10,
+                "name": "Tea",
+                "price": 20,
+                "category": "Drinks",
+                "emoji": "\u2615",
+                "quantity": 1
+            }
+        ],
+        "total": 40,
+        "payment_method": "UPI (Demo)",
+        "payment_status": "Successful (Demo)",
+        "date": "12-12-2026 09:51 PM",
+        "status": "Ready for Pickup",
+        "admin_notified": false,
+        "notification_sent": true,
+        "whatsapp_sent": false,
+        "whatsapp_status": "WhatsApp API credentials are not configured."
+    },
+    {
+        "token": "DBIT0002",
+        "customer": "soumya b",
+        "email": "soumyab123@gmail.com",
+        "items": [
+            {
+                "id": 2,
+                "name": "Burger",
+                "price": 70,
+                "category": "Snacks",
+                "emoji": "\ud83c\udf54",
+                "quantity": 2
+            },
+            {
+                "id": 3,
+                "name": "French Fries",
+                "price": 60,
+                "category": "Snacks",
+                "emoji": "\ud83c\udf5f",
+                "quantity": 2
+            },
+            {
+                "id": 5,
+                "name": "Egg Noodles",
+                "price": 80,
+                "category": "Meals",
+                "emoji": "\ud83c\udf5c",
+                "quantity": 2
+            },
+            {
+                "id": 11,
+                "name": "Coffee",
+                "price": 30,
+                "category": "Drinks",
+                "emoji": "\u2615",
+                "quantity": 1
+            },
+            {
+                "id": 25,
+                "name": "5 Star",
+                "price": 20,
+                "category": "Chocolates",
+                "emoji": "\ud83c\udf6b",
+                "quantity": 1
+            },
+            {
+                "id": 26,
+                "name": "Bingo!",
+                "price": 20,
+                "category": "Snacks",
+                "emoji": "\ud83e\udd54",
+                "quantity": 1
+            },
+            {
+                "id": 1,
+                "name": "Sandwich",
+                "price": 40,
+                "category": "Snacks",
+                "emoji": "\ud83e\udd6a",
+                "quantity": 1
+            }
+        ],
+        "total": 530,
+        "payment_method": "UPI (Demo)",
+        "payment_status": "Successful (Demo)",
+        "date": "12-12-2026 10:01 PM",
+        "status": "Pending",
+        "admin_notified": false,
+        "notification_sent": false
+    },
+    {
+        "token": "DBIT0003",
+        "customer": "riya",
+        "email": "riya12@gmail.com",
+        "phone": "+918050448279",
+        "items": [
+            {
+                "id": 4,
+                "name": "Veg Noodles",
+                "price": 70,
+                "category": "Meals",
+                "emoji": "\ud83c\udf5c",
+                "quantity": 2
+            },
+            {
+                "id": 8,
+                "name": "Samosa",
+                "price": 20,
+                "category": "Snacks",
+                "emoji": "\ud83e\udd5f",
+                "quantity": 1
+            }
+        ],
+        "total": 160,
+        "payment_method": "UPI (Demo)",
+        "payment_status": "Successful (Demo)",
+        "date": "13-12-2026 11:11 AM",
+        "status": "Ready for Pickup",
+        "notification_sent": true,
+        "whatsapp_sent": false,
+        "whatsapp_status": "WhatsApp API credentials are not configured."
+    },
+    {
+        "token": "DBIT0004",
+        "customer": "riya",
+        "email": "riya12@gmail.com",
+        "phone": "+918050448279",
+        "items": [
+            {
+                "id": 2,
+                "name": "Burger",
+                "price": 70,
+                "category": "Snacks",
+                "emoji": "\ud83c\udf54",
+                "quantity": 1
+            },
+            {
+                "id": 9,
+                "name": "Vada Pav",
+                "price": 30,
+                "category": "Snacks",
+                "emoji": "\ud83c\udf54",
+                "quantity": 1
+            },
+            {
+                "id": 14,
+                "name": "Parle-G",
+                "price": 10,
+                "category": "Snacks",
+                "emoji": "\ud83c\udf6a",
+                "quantity": 1
+            }
+        ],
+        "total": 110,
+        "payment_method": "UPI (Demo)",
+        "payment_status": "Successful (Demo)",
+        "date": "13-12-2026 12:11 PM",
+        "status": "Pending",
+        "notification_sent": false,
+        "whatsapp_sent": false,
+        "whatsapp_status": "Not sent yet"
+    },
+    {
+        "token": "DBIT0005",
+        "customer": "riya",
+        "email": "riya12@gmail.com",
+        "phone": "+918050448279",
+        "items": [
+            {
+                "id": 12,
+                "name": "Ice Cream",
+                "price": 40,
+                "category": "Desserts",
+                "emoji": "\ud83c\udf68",
+                "quantity": 1
+            }
+        ],
+        "total": 40,
+        "payment_method": "UPI (Demo)",
+        "payment_status": "Successful (Demo)",
+        "date": "13-12-2026 12:32 PM",
+        "status": "Pending",
+        "notification_sent": false,
+        "whatsapp_sent": false,
+        "whatsapp_status": "Not sent yet"
+    },
+    {
+        "token": "DBIT0006",
+        "customer": "riya",
+        "email": "riya12@gmail.com",
+        "phone": "+918050448279",
+        "items": [
+            {
+                "id": 1,
+                "name": "Sandwich",
+                "price": 40,
+                "category": "Snacks",
+                "emoji": "\ud83e\udd6a",
+                "quantity": 1
+            },
+            {
+                "id": 2,
+                "name": "Burger",
+                "price": 70,
+                "category": "Snacks",
+                "emoji": "\ud83c\udf54",
+                "quantity": 1
+            }
+        ],
+        "total": 110,
+        "payment_method": "UPI (Demo)",
+        "payment_status": "Successful (Demo)",
+        "date": "13-12-2026 01:11 PM",
+        "status": "Cancelled",
+        "notification_sent": false,
+        "whatsapp_sent": false,
+        "whatsapp_status": "Not sent yet",
+        "cancelled_at": "13-12-2026 01:44 PM"
+    },
+    {
+        "token": "DBIT0007",
+        "customer": "riya",
+        "email": "riya12@gmail.com",
+        "phone": "+918050448279",
+        "items": [
+            {
+                "id": 2,
+                "name": "Burger",
+                "price": 70,
+                "category": "Snacks",
+                "emoji": "\ud83c\udf54",
+                "quantity": 1
+            },
+            {
+                "id": 11,
+                "name": "Coffee",
+                "price": 30,
+                "category": "Drinks",
+                "emoji": "\u2615",
+                "quantity": 1
+            }
+        ],
+        "total": 100,
+        "payment_method": "UPI (Demo)",
+        "payment_status": "Successful (Demo)",
+        "date": "15-12-2026 01:31 PM",
+        "status": "Cancelled",
+        "notification_sent": false,
+        "whatsapp_sent": false,
+        "whatsapp_status": "Not sent yet",
+        "cancelled_at": "15-12-2026 01:35 PM"
+    }
+]

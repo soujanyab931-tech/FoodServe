@@ -1,0 +1,86 @@
+[
+    {
+        "name": "soujanya banakar",
+        "email": "soujanyab931@gmail.com",
+        "salt": "3dc4e3e11474798af6d67b1c76d1349e",
+        "password": "77604a9ae7ca71e38fc1511971ea7a00bbaa98876ca05aaf681ef7ff08e0173d",
+        "registered_on": "2026-12-12T10:25:26"
+    },
+    {
+        "name": "darshini dinesh",
+        "email": "darshinid123@gmail.com",
+        "salt": "a076954a63c8accc9a7b2ec9dab6bd98",
+        "password": "f256370e6178df408edd060c5380bf515dbd31aef250f25d088f01b7bed7cf21",
+        "registered_on": "2026-12-12T10:38:08"
+    },
+    {
+        "name": "sahana",
+        "email": "sahanab12@gmail.com",
+        "salt": "5f982d07344a751a8ba804a76c0c3d8c",
+        "password": "163ef3b350525e277dcfeff4b9a0a80a9120fa91d03427567bc2b4dd283079ee",
+        "registered_on": "2026-12-12T10:40:15"
+    },
+    {
+        "name": "darshini d",
+        "email": "darshinidinesh820@gmail.com",
+        "salt": "9b13f4091c43e42bbf3d6260369feb3a",
+        "password": "ae3b5983de39ba0fb57732b75d094d395b07deea3697531b174db88093897af1",
+        "registered_on": "2026-12-12T11:00:03"
+    },
+    {
+        "name": "hemanth gowda",
+        "email": "hemanth7074@gmail.com",
+        "salt": "593e5794a825be99a044c0df7278c2ca",
+        "password_hash": "030782d49112038dd9d1cfb9bff1c9715c85cd1ff423258cb9cbbc9f1542312b",
+        "registered_at": "12-12-2026 12:41:52 PM"
+    },
+    {
+        "name": "hemanth gowda",
+        "email": "hemanth12@gmail.com",
+        "salt": "55b6c783b08bc43906a44139ff9cc35f",
+        "password_hash": "9588f67ec919a4f12196a7c19b1b896ef08c9562b9fae58ad90111d6ee4b0a67",
+        "registered_at": "12-12-2026 12:43:01 PM"
+    },
+    {
+        "name": "shwetha b",
+        "email": "shwethab931@gmail.com",
+        "salt": "c81f16ec42acaaa0931a8eb2c4a659b5",
+        "password_hash": "edaab0b7caeb15fb0dc0f66e23b8dc3865305f737a6bed53d033b49489bda721"
+    },
+    {
+        "name": "DBIT Admin",
+        "email": "admin@dbit.com",
+        "salt": "04c65425861f9ce5deafb81d6d1376c2",
+        "password_hash": "57e6aa946bac51fd6b3a61ab3d1aaa0e224491e35b597619a88379598b206a81",
+        "role": "admin"
+    },
+    {
+        "name": "Canteen Staff",
+        "email": "staff@dbit.com",
+        "salt": "bae77219f0a3ae9c00fd8a45b766a024",
+        "password_hash": "3ac65c5c0c3e62ca2d1494d213cba768eae2b957c499ccffbfa2b1d25556a282",
+        "role": "staff"
+    },
+    {
+        "name": "sukanya b",
+        "email": "sukanyab@gmail.com",
+        "salt": "c08c9e76ce8fdf1b0d5ae9596cb2aea7",
+        "password_hash": "22b6c54b3202ea20b213dd879a759dedf383684bdb4c39557262604336e0ce83",
+        "role": "customer"
+    },
+    {
+        "name": "soumya b",
+        "email": "soumyab123@gmail.com",
+        "salt": "bc1a80e81bfd8e3146e1ba1ad91a0f5d",
+        "password_hash": "ac2a75152adaf72f4ed4b74850fe1e53f360744fb990e29f9aebce936cc5a88e",
+        "role": "customer"
+    },
+    {
+        "name": "riya",
+        "email": "riya12@gmail.com",
+        "phone": "+918050448279",
+        "salt": "f057698dc76acf2f3fc0cd5e1a198d4c",
+        "password_hash": "b3a6221b85d6fb08ea2d619aa308d747c749bca05fee3b80f4eaac352c7e575a",
+        "role": "customer"
+    }
+]

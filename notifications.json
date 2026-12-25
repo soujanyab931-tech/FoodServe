@@ -1,0 +1,30 @@
+[
+    {
+        "token": "DBIT0001",
+        "email": "sukanyab@gmail.com",
+        "message": "Your food for token DBIT0001 is ready for pickup! Please collect it from DBIT Canteen.",
+        "date": "13-12-2026 11:17 AM",
+        "read": false
+    },
+    {
+        "token": "DBIT0003",
+        "email": "riya12@gmail.com",
+        "message": "Your food for token DBIT0003 is ready for pickup! Please collect it from DBIT Canteen.",
+        "date": "13-12-2026 11:25 AM",
+        "read": false
+    },
+    {
+        "token": "DBIT0006",
+        "email": "riya12@gmail.com",
+        "message": "Your order DBIT0006 has been cancelled.",
+        "date": "13-12-2026 01:44 PM",
+        "read": false
+    },
+    {
+        "token": "DBIT0007",
+        "email": "riya12@gmail.com",
+        "message": "Your order DBIT0007 has been cancelled.",
+        "date": "15-12-2026 01:35 PM",
+        "read": false
+    }
+]
