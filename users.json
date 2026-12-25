@@ -82,5 +82,13 @@
         "salt": "f057698dc76acf2f3fc0cd5e1a198d4c",
         "password_hash": "b3a6221b85d6fb08ea2d619aa308d747c749bca05fee3b80f4eaac352c7e575a",
         "role": "customer"
+    },
+    {
+        "name": "kiran",
+        "email": "kiran@dbit.com",
+        "phone": "+917019805492",
+        "salt": "5d37ebee424608aa1554cb71a2c50b39",
+        "password_hash": "97ac5251f71e6e28922bd59ec18d08e242e014731e70cfee3b6a6dd211e862d1",
+        "role": "customer"
     }
 ]

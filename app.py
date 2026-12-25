@@ -18,84 +18,83 @@ from datetime import datetime
 # =====================================================
 
 st.set_page_config(
-    page_title="DBIT Canteen",
+    page_title="FoodServe",
     page_icon="🍽️",
     layout="wide"
 )
 
 
 # =====================================================
-# AESTHETIC WEBSITE DESIGN
+# FOODSERVE - MINIMALIST CREAM AND ESPRESSO THEME
 # =====================================================
 
 st.markdown("""
 <style>
-
 .stApp {
-    background: linear-gradient(
-        135deg,
-        #fffaf0,
-        #f1f7ef,
-        #fff3e6
-    );
-    color: #263b2d;
+    background: #F8F4EC;
+    color: #3B2A22;
 }
 
-h1, h2, h3 {
-    color: #174b35 !important;
-    font-weight: 750 !important;
+[data-testid="stHeader"] {
+    background: rgba(248, 244, 236, 0.92);
+}
+
+h1, h2, h3, h4, p, label, [data-testid="stMarkdownContainer"] {
+    color: #3B2A22;
 }
 
 .stButton > button,
-.stFormSubmitButton > button {
-    background: linear-gradient(
-        90deg,
-        #1f6848,
-        #36865c
-    );
-    color: white !important;
-    border: none;
-    border-radius: 12px;
+.stFormSubmitButton > button,
+.stDownloadButton > button {
+    background: #B8735B;
+    color: #FFFCF7 !important;
+    border: 1px solid #B8735B;
+    border-radius: 10px;
     padding: 10px 18px;
-    font-weight: bold;
+    font-weight: 650;
 }
 
 .stButton > button:hover,
-.stFormSubmitButton > button:hover {
-    background: #174b35;
-    color: white !important;
-    border: none;
+.stFormSubmitButton > button:hover,
+.stDownloadButton > button:hover {
+    background: #965A45;
+    color: #FFFCF7 !important;
+    border-color: #965A45;
 }
 
 [data-testid="stVerticalBlockBorderWrapper"] {
-    background: rgba(255,255,255,0.85);
-    border: 1px solid #e2eadf;
-    border-radius: 16px;
-    box-shadow: 0 4px 15px rgba(35,68,47,0.06);
+    background: #FFFCF7;
+    border: 1px solid #E8DED0;
+    border-radius: 15px;
+    box-shadow: 0 4px 14px rgba(59, 42, 34, 0.06);
 }
 
 [data-testid="stMetric"] {
-    background: white;
+    background: #FFFCF7;
     padding: 15px;
-    border-radius: 14px;
-    border: 1px solid #e2eadf;
+    border-radius: 12px;
+    border: 1px solid #E8DED0;
 }
 
 [data-testid="stSidebar"] {
-    background: #edf4eb;
+    background: #EFE7DA;
 }
 
-input {
-    border-radius: 10px !important;
+[data-testid="stSidebar"] * {
+    color: #3B2A22;
+}
+
+input, textarea, [data-baseweb="select"] > div {
+    border-radius: 9px !important;
+    background: #FFFCF7 !important;
 }
 
 hr {
-    border-color: #dce7d9;
+    border-color: #E5D9CA;
 }
 
 </style>
 """, unsafe_allow_html=True)
-
 
 # =====================================================
 # FILE STORAGE
@@ -178,7 +177,7 @@ def create_default_accounts():
 
     accounts = [
         {
-            "name": "DBIT Admin",
+            "name": "FoodServe Admin",
             "email": "admin@dbit.com",
             "password": "admin123",
             "role": "admin"
@@ -257,11 +256,12 @@ def get_customer_phone(email):
 
 
 # =====================================================
-# WHATSAPP CLOUD API SETTINGS
+# WHATSAPP CLOUD API
 # =====================================================
 
 def get_whatsapp_setting(key, default=""):
 
+    # First check Streamlit secrets.
     try:
         value = st.secrets.get(key, None)
 
@@ -271,7 +271,9 @@ def get_whatsapp_setting(key, default=""):
     except Exception:
         pass
 
+    # Otherwise check environment variables.
     return os.getenv(key, default).strip()
+
 
 def send_whatsapp_ready_message(order):
 
@@ -482,47 +484,27 @@ MENU = [
 ]
 
 
-# =====================================================
-# FOOD AVAILABILITY MANAGEMENT
-# =====================================================
-
 def load_food_availability():
 
-    default_values = {
-        str(item["id"]): True
-        for item in MENU
-    }
+    default_values = {str(item["id"]): True for item in MENU}
 
     if not FOOD_AVAILABILITY_FILE.exists():
-
         save_food_availability(default_values)
         return default_values
 
     try:
-
-        content = FOOD_AVAILABILITY_FILE.read_text(
-            encoding="utf-8"
-        ).strip()
-
+        content = FOOD_AVAILABILITY_FILE.read_text(encoding="utf-8").strip()
         saved_values = json.loads(content) if content else {}
 
         if not isinstance(saved_values, dict):
             saved_values = {}
 
         for item_id, default_value in default_values.items():
+            saved_values.setdefault(item_id, default_value)
 
-            saved_values.setdefault(
-                item_id,
-                default_value
-            )
-
-        return {
-            key: bool(value)
-            for key, value in saved_values.items()
-        }
+        return {key: bool(value) for key, value in saved_values.items()}
 
     except (json.JSONDecodeError, OSError):
-
         return default_values
 
 
@@ -537,11 +519,9 @@ def save_food_availability(availability):
 def food_is_available(food_id):
 
     availability = load_food_availability()
+    return availability.get(str(food_id), True)
 
-    return availability.get(
-        str(food_id),
-        True
-    )
+
 # =====================================================
 # SESSION STATE
 # =====================================================
@@ -620,7 +600,7 @@ def generate_receipt(order):
 
     lines = [
         "================================",
-        "          DBIT CANTEEN",
+        "          FoodServe",
         "       DIGITAL RECEIPT",
         "================================",
         f"Token Number: {order['token']}",
@@ -683,7 +663,7 @@ def send_notification(order, message):
 
 def register_page():
 
-    st.title("🍽️ DBIT CANTEEN")
+    st.title("🍽️ FoodServe")
 
     st.subheader("Create Your Account")
 
@@ -799,7 +779,7 @@ def register_page():
 
 def login_page():
 
-    st.title("🍽️ DBIT CANTEEN")
+    st.title("🍽️ FoodServe")
 
     st.subheader("Welcome Back!")
 
@@ -875,7 +855,9 @@ def login_page():
     ):
 
         navigate("register")
-        # =====================================================
+
+
+# =====================================================
 # CUSTOMER HOME PAGE
 # =====================================================
 
@@ -883,106 +865,112 @@ def home_page():
 
     user = st.session_state.user
 
-    st.title("🍽️ DBIT CANTEEN")
+    st.markdown("""
+    <div style="padding:20px 0 12px 0;">
+        <h1 style="color:#3B2A22;font-size:42px;margin:0;">FoodServe.</h1>
+        <p style="color:#B8735B;font-size:14px;font-weight:700;letter-spacing:2px;margin-top:5px;">
+            ELEVATED DINING, EFFORTLESS ORDERING.
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
 
     st.divider()
 
-    st.title(f"Welcome, {user['name']}!")
+    st.markdown("""
+    <div style="background:#EFE7DA;padding:42px 34px;border-radius:18px;
+                border:1px solid #E5D9CA;">
+        <p style="color:#B8735B;font-size:13px;font-weight:700;
+                  letter-spacing:2px;">WELCOME TO FOODSERVE</p>
+        <h1 style="color:#3B2A22;font-size:40px;line-height:1.2;">
+            Good Food,<br>Just a Few Clicks Away.
+        </h1>
+        <p style="color:#6B5143;font-size:16px;max-width:650px;">
+            Discover delicious meals, snacks and beverages. Order your
+            favourites online and enjoy a convenient pickup experience.
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
 
-    st.subheader("Good Food • Less Waiting")
+    st.write("")
+    st.markdown(f"### Hello, {user['name']}!")
+    st.write("What would you like to enjoy today?")
 
-    st.write(
-        "Order your favourite food online "
-        "and collect it from our college canteen."
-    )
+    col1, col2 = st.columns(2)
+    with col1:
+        if st.button("🍔 EXPLORE FOOD MENU", use_container_width=True):
+            navigate("menu")
+    with col2:
+        if st.button(f"🛒 VIEW CART ({cart_count()})", use_container_width=True):
+            navigate("cart")
 
-    # Existing customers can add a mobile number.
+    st.divider()
+    st.markdown("<h3 style='text-align:center;color:#3B2A22;'>The FoodServe Experience</h3>",
+                unsafe_allow_html=True)
+
+    col1, col2, col3 = st.columns(3)
+    with col1:
+        with st.container(border=True):
+            st.markdown("## 🍽️")
+            st.markdown("**Easy Ordering**")
+            st.caption("Browse the menu and order your favourite items.")
+    with col2:
+        with st.container(border=True):
+            st.markdown("## 🥡")
+            st.markdown("**Convenient Pickup**")
+            st.caption("Place your order and collect it from the canteen.")
+    with col3:
+        with st.container(border=True):
+            st.markdown("## ⏱️")
+            st.markdown("**Less Waiting**")
+            st.caption("Save time with a simple online ordering process.")
+
+    st.divider()
+
     if user.get("role") == "customer" and not user.get("phone"):
-
-        st.warning(
-            "Add your mobile number to receive WhatsApp updates."
-        )
-
+        st.warning("Add your mobile number to receive WhatsApp updates.")
         with st.form("add_mobile"):
-
             phone_input = st.text_input(
                 "Mobile Number",
                 placeholder="Enter your 10-digit mobile number"
             )
-
-            save_phone = st.form_submit_button(
-                "SAVE MOBILE NUMBER"
-            )
+            save_phone = st.form_submit_button("SAVE MOBILE NUMBER")
 
         if save_phone:
-
             phone = normalize_indian_phone(phone_input)
-
             if phone is None:
-
                 st.error("Enter a valid mobile number.")
-
             else:
-
                 users = load_data(USER_FILE)
-
                 for saved_user in users:
-
                     if saved_user.get("email") == user["email"]:
-
                         saved_user["phone"] = phone
-
                 save_data(USER_FILE, users)
-
                 st.session_state.user["phone"] = phone
-
                 st.success("Mobile number saved!")
-
                 st.rerun()
 
+    st.markdown("### Your Account")
     col1, col2 = st.columns(2)
-
     with col1:
-
-        if st.button(
-            "🍔 VIEW MENU",
-            use_container_width=True
-        ):
-
-            navigate("menu")
-
-    with col2:
-
-        if st.button(
-            f"🛒 CART ({cart_count()})",
-            use_container_width=True
-        ):
-
-            navigate("cart")
-
-    st.divider()
-
-    col1, col2 = st.columns(2)
-
-    with col1:
-
-        if st.button("📦 MY ORDER HISTORY"):
-
+        if st.button("📦 MY ORDER HISTORY", use_container_width=True):
             navigate("history")
-
     with col2:
-
-        if st.button("🔔 NOTIFICATIONS"):
-
+        if st.button("🔔 NOTIFICATIONS", use_container_width=True):
             navigate("notifications")
 
-    if st.button("LOGOUT"):
+    st.divider()
+    st.markdown("""
+    <div style="text-align:center;padding:20px;color:#8B7566;font-size:13px;">
+        <b>FoodServe.</b><br>
+        Elevated Dining, Effortless Ordering.<br>
+        © 2026 FoodServe
+    </div>
+    """, unsafe_allow_html=True)
 
+    if st.button("LOGOUT"):
         st.session_state.user = None
         st.session_state.cart = []
-
         navigate("login")
-
 
 # =====================================================
 # FOOD MENU PAGE
@@ -998,18 +986,11 @@ def menu_page():
     )
 
     category = st.selectbox("Select Category", categories)
-
-    search = st.text_input(
-        "Search food",
-        placeholder="Enter food name..."
-    )
+    search = st.text_input("Search food", placeholder="Enter food name...")
 
     items = [
         item for item in MENU
-        if (
-            category == "All"
-            or item["category"] == category
-        )
+        if (category == "All" or item["category"] == category)
         and search.strip().lower() in item["name"].lower()
     ]
 
@@ -1017,44 +998,32 @@ def menu_page():
         st.info("No food items match your search.")
 
     for start in range(0, len(items), 3):
-
         columns = st.columns(3)
 
         for col, item in zip(columns, items[start:start + 3]):
-
             with col:
-
                 with st.container(border=True):
-
                     st.markdown(
                         f"<h1 style='text-align:center'>{item['emoji']}</h1>",
                         unsafe_allow_html=True
                     )
-
                     st.subheader(item["name"])
-
                     st.write(f"**₹{item['price']}**")
 
                     if food_is_available(item["id"]):
-
                         if st.button(
                             "ADD TO CART",
                             key=f"add_{item['id']}",
                             use_container_width=True
                         ):
-
                             add_to_cart(item)
                             st.success("Added to cart!")
-
                     else:
-
                         st.error("Currently Unavailable")
 
     st.divider()
-
     if st.button("🛒 GO TO CART"):
         navigate("cart")
-
     if st.button("HOME"):
         navigate("home")
 
@@ -1159,13 +1128,11 @@ def payment_page():
         ]
 
         if unavailable_items:
-
             st.error(
                 "These items are now unavailable: "
                 + ", ".join(unavailable_items)
                 + ". Please return to the menu and update your cart."
             )
-
             return
 
         orders = load_data(ORDER_FILE)
@@ -1177,14 +1144,12 @@ def payment_page():
 
             token = saved_order.get("token", "")
 
-            if token.startswith("DBIT"):
+            if token.startswith("FS") or token.startswith("DBIT"):
 
                 try:
-
                     token_numbers.append(
-                        int(token[4:])
+                        int(token[2:] if token.startswith("FS") else token[4:])
                     )
-
                 except ValueError:
                     pass
 
@@ -1194,7 +1159,7 @@ def payment_page():
             else 1
         )
 
-        token = f"DBIT{next_number:04d}"
+        token = f"FS{next_number:04d}"
 
         now = datetime.now().strftime(
             "%d-%m-%Y %I:%M %p"
@@ -1239,7 +1204,9 @@ def payment_page():
         st.session_state.cart = []
 
         navigate("receipt")
-        # =====================================================
+
+
+# =====================================================
 # RECEIPT PAGE
 # =====================================================
 
@@ -1294,99 +1261,60 @@ def history_page():
     st.title("📦 MY ORDER HISTORY")
 
     orders = load_data(ORDER_FILE)
-
     email = st.session_state.user["email"]
-
-    my_orders = [
-        order for order in orders
-        if order.get("email") == email
-    ]
+    my_orders = [order for order in orders if order.get("email") == email]
 
     if not my_orders:
-
         st.info("You have not placed any orders yet.")
 
     for order in reversed(my_orders):
-
-        with st.expander(
-            f"{order['token']} - ₹{order['total']}"
-        ):
-
+        with st.expander(f"{order['token']} - ₹{order['total']}"):
             st.write("Date:", order["date"])
-
             st.write("Status:", order["status"])
-
             st.write("Payment:", order["payment_status"])
 
             for item in order["items"]:
-
-                st.write(
-                    f"{item['name']} x {item['quantity']}"
-                )
+                st.write(f"{item['name']} x {item['quantity']}")
 
             if order.get("status") == "Pending":
-
                 if st.button(
                     "CANCEL ORDER",
                     key=f"cancel_{order['token']}",
                     type="secondary"
                 ):
-
                     latest_orders = load_data(ORDER_FILE)
-
                     cancelled = False
 
                     for saved_order in latest_orders:
-
                         if (
                             saved_order.get("token") == order.get("token")
                             and saved_order.get("email") == email
                             and saved_order.get("status") == "Pending"
                         ):
-
                             saved_order["status"] = "Cancelled"
-
-                            saved_order["cancelled_at"] = (
-                                datetime.now().strftime(
-                                    "%d-%m-%Y %I:%M %p"
-                                )
+                            saved_order["cancelled_at"] = datetime.now().strftime(
+                                "%d-%m-%Y %I:%M %p"
                             )
-
                             send_notification(
                                 saved_order,
                                 f"Your order {saved_order['token']} has been cancelled."
                             )
-
                             cancelled = True
-
                             break
 
                     if cancelled:
-
                         save_data(ORDER_FILE, latest_orders)
-
                         st.success("Your order has been cancelled.")
-
                     else:
-
-                        st.warning(
-                            "This order can no longer be cancelled."
-                        )
-
+                        st.warning("This order can no longer be cancelled.")
                     st.rerun()
 
             elif order.get("status") == "Cancelled":
-
                 st.warning("This order was cancelled.")
-
             else:
-
-                st.caption(
-                    "Orders can only be cancelled while their status is Pending."
-                )
+                st.caption("Orders can only be cancelled while their status is Pending.")
 
     if st.button("BACK HOME"):
-
         navigate("home")
 
 
@@ -1425,10 +1353,6 @@ def notifications_page():
         navigate("home")
 
 
-# =====================================================
-# JSON BACKUP FUNCTION
-# =====================================================
-
 def create_json_backup():
 
     backup_buffer = io.BytesIO()
@@ -1440,30 +1364,14 @@ def create_json_backup():
         FOOD_AVAILABILITY_FILE
     ]
 
-    with zipfile.ZipFile(
-        backup_buffer,
-        "w",
-        zipfile.ZIP_DEFLATED
-    ) as archive:
-
+    with zipfile.ZipFile(backup_buffer, "w", zipfile.ZIP_DEFLATED) as archive:
         for file_path in files_to_backup:
-
             if file_path.exists():
-
-                archive.write(
-                    file_path,
-                    arcname=file_path.name
-                )
-
+                archive.write(file_path, arcname=file_path.name)
             else:
-
-                archive.writestr(
-                    file_path.name,
-                    "[]" if file_path != FOOD_AVAILABILITY_FILE else "{}"
-                )
+                archive.writestr(file_path.name, "[]" if file_path != FOOD_AVAILABILITY_FILE else "{}")
 
     backup_buffer.seek(0)
-
     return backup_buffer.getvalue()
 
 
@@ -1507,19 +1415,12 @@ def admin_page():
 
     st.divider()
 
-    # JSON BACKUP
-
     st.subheader("🗂️ JSON Data Backup")
-
     st.write(
         "Download a ZIP backup containing customer records, orders, "
         "notifications and food availability settings."
     )
-
-    backup_name = datetime.now().strftime(
-        "DBIT_Canteen_Backup_%Y%m%d_%H%M%S.zip"
-    )
-
+    backup_name = datetime.now().strftime("FoodServe_Backup_%Y%m%d_%H%M%S.zip")
     st.download_button(
         "DOWNLOAD JSON BACKUP",
         data=create_json_backup(),
@@ -1529,8 +1430,6 @@ def admin_page():
     )
 
     st.divider()
-
-    # CUSTOMER ORDERS
 
     st.subheader("📦 All Customer Orders")
 
@@ -1578,9 +1477,7 @@ def admin_page():
 
                 if order.get("whatsapp_sent"):
 
-                    st.success(
-                        "WhatsApp message accepted by Meta."
-                    )
+                    st.success("WhatsApp message accepted by Meta.")
 
                 else:
 
@@ -1611,11 +1508,8 @@ def admin_page():
                         save_data(ORDER_FILE, orders)
 
                         if sent:
-
                             st.success(message)
-
                         else:
-
                             st.error(message)
 
                         st.rerun()
@@ -1631,7 +1525,9 @@ def admin_page():
         st.session_state.user = None
 
         navigate("login")
-       # =====================================================
+
+
+# =====================================================
 # STAFF DASHBOARD
 # =====================================================
 
@@ -1639,90 +1535,46 @@ def staff_page():
 
     st.title("👨‍🍳 CANTEEN STAFF DASHBOARD")
 
-    # FOOD AVAILABILITY MANAGEMENT
-
     st.subheader("🍽️ Food Availability Management")
-
-    st.caption(
-        "Staff can mark menu items as Available or Unavailable."
-    )
+    st.caption("Staff can mark menu items as available or unavailable.")
 
     availability = load_food_availability()
 
-    with st.expander(
-        "Manage Food Availability",
-        expanded=False
-    ):
-
+    with st.expander("Manage Food Availability", expanded=False):
         for start in range(0, len(MENU), 3):
-
             columns = st.columns(3)
-
-            for col, item in zip(
-                columns,
-                MENU[start:start + 3]
-            ):
-
+            for col, item in zip(columns, MENU[start:start + 3]):
                 with col:
-
                     with st.container(border=True):
-
-                        st.write(
-                            f"**{item['emoji']} {item['name']}**"
-                        )
-
-                        current_available = availability.get(
-                            str(item["id"]),
-                            True
-                        )
-
+                        st.write(f"**{item['emoji']} {item['name']}**")
+                        current_available = availability.get(str(item["id"]), True)
                         selected_status = st.selectbox(
                             "Availability",
                             ["Available", "Unavailable"],
-                            index=(
-                                0 if current_available else 1
-                            ),
+                            index=0 if current_available else 1,
                             key=f"availability_select_{item['id']}"
                         )
-
                         if st.button(
                             "SAVE",
                             key=f"availability_save_{item['id']}",
                             use_container_width=True
                         ):
-
-                            latest_availability = (
-                                load_food_availability()
-                            )
-
+                            latest_availability = load_food_availability()
                             latest_availability[str(item["id"])] = (
                                 selected_status == "Available"
                             )
-
-                            save_food_availability(
-                                latest_availability
-                            )
-
-                            st.success(
-                                f"{item['name']} availability updated."
-                            )
-
+                            save_food_availability(latest_availability)
+                            st.success(f"{item['name']} availability updated.")
                             st.rerun()
 
     st.divider()
-
-    # ACTIVE ORDERS
-
     st.subheader("📦 Active Orders")
 
     orders = load_data(ORDER_FILE)
 
     pending_orders = [
         o for o in orders
-        if o.get("status") not in [
-            "Collected",
-            "Cancelled"
-        ]
+        if o.get("status") not in ["Collected", "Cancelled"]
     ]
 
     if not pending_orders:
@@ -1730,15 +1582,10 @@ def staff_page():
         st.info("No active orders.")
 
     cancelled_count = sum(
-        1 for order in orders
-        if order.get("status") == "Cancelled"
+        1 for order in orders if order.get("status") == "Cancelled"
     )
-
     if cancelled_count:
-
-        st.caption(
-            f"Cancelled orders recorded: {cancelled_count}"
-        )
+        st.caption(f"Cancelled orders recorded: {cancelled_count}")
 
     for order in reversed(pending_orders):
 
@@ -1815,8 +1662,7 @@ def staff_page():
 
                         saved_order["status"] = new_status
 
-                        # NOTIFICATION WHEN FOOD IS READY
-
+                        # Send notifications when the order first becomes ready.
                         if (
                             new_status == "Ready for Pickup"
                             and old_status != "Ready for Pickup"
@@ -1826,12 +1672,10 @@ def staff_page():
                                 f"Your food for token "
                                 f"{saved_order['token']} "
                                 f"is ready for pickup! "
-                                f"Please collect it from DBIT Canteen."
+                                f"Please collect it from FoodServe."
                             )
 
-                            if not saved_order.get(
-                                "notification_sent"
-                            ):
+                            if not saved_order.get("notification_sent"):
 
                                 send_notification(
                                     saved_order,
@@ -1839,8 +1683,6 @@ def staff_page():
                                 )
 
                                 saved_order["notification_sent"] = True
-
-                            # WHATSAPP MESSAGE
 
                             if not saved_order.get("whatsapp_sent"):
 
@@ -1914,71 +1756,50 @@ elif page == "login":
 elif page == "home":
 
     if st.session_state.user:
-
         home_page()
-
     else:
-
         navigate("login")
 
 elif page == "menu":
 
     if st.session_state.user:
-
         menu_page()
-
     else:
-
         navigate("login")
 
 elif page == "cart":
 
     if st.session_state.user:
-
         cart_page()
-
     else:
-
         navigate("login")
 
 elif page == "payment":
 
     if st.session_state.user:
-
         payment_page()
-
     else:
-
         navigate("login")
 
 elif page == "receipt":
 
     if st.session_state.user:
-
         receipt_page()
-
     else:
-
         navigate("login")
 
 elif page == "history":
 
     if st.session_state.user:
-
         history_page()
-
     else:
-
         navigate("login")
 
 elif page == "notifications":
 
     if st.session_state.user:
-
         notifications_page()
-
     else:
-
         navigate("login")
 
 elif page == "admin":
@@ -1987,11 +1808,8 @@ elif page == "admin":
         st.session_state.user
         and st.session_state.user.get("role") == "admin"
     ):
-
         admin_page()
-
     else:
-
         navigate("login")
 
 elif page == "staff":
@@ -2000,10 +1818,6 @@ elif page == "staff":
         st.session_state.user
         and st.session_state.user.get("role") == "staff"
     ):
-
         staff_page()
-
     else:
-
         navigate("login")
-         
